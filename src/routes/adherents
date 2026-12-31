@@ -1,0 +1,18 @@
+const express = require('express');
+const verifierToken = require('../middleware/auth');
+const autoriser = require('../middleware/rôle');
+const utilisateurs = require('../services/users');
+
+const router = express.Router();
+
+router.use(verifierToken, autoriser('bibliothecaire'));
+
+router.get('/', async (req, res, next) => {
+  try {
+    res.json(await utilisateurs.listerAdherents());
+  } catch (erreur) {
+    next(erreur);
+  }
+});
+
+module.exports = router;

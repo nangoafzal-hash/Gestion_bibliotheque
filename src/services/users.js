@@ -36,5 +36,13 @@ async function trouverParId(id) {
   );
   return resultat.rows[0] || null;
 }
-
-module.exports = { creerAdherent, verifierIdentifiants, trouverParId };
+async function listerAdherents() {
+  const resultat = await pool.query(
+    `SELECT id, nom, email, cree_le
+     FROM utilisateurs
+     WHERE role = 'adherent'
+     ORDER BY nom`
+  );
+  return resultat.rows;
+}
+module.exports = { creerAdherent, verifierIdentifiants, trouverParId, listerAdherents };

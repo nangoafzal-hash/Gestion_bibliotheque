@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { trouverParId } = require('../services/utilisateurs.service');
+const { trouverParId } = require('../services/users');
 
 async function verifierToken(req, res, next) {
   const enTete = req.headers.authorization;

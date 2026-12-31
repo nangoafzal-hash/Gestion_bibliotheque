@@ -1,7 +1,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const verifierToken = require('../middleware/auth');
-const utilisateurs = require('../services/utilisateurs.service');
+const utilisateurs = require('../services/users');
 
 const router = express.Router();
 
